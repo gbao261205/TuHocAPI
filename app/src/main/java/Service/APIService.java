@@ -8,7 +8,6 @@ import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
-import retrofit2.http.Query;
 
 public interface APIService {
     @GET("users/1")
@@ -22,4 +21,10 @@ public interface APIService {
 
     @POST("api/login")
     Call<LoginResponse> loginUser(@Body LoginRequest requestBody);
+
+    @POST("api/otp/send")
+    Call<RegisterResponse> registerUser(@Body RegisterRequest requestBody);
+
+    @POST("api/otp/verify")
+    Call<VerifyOtpResponse> verifyOtp(@Body VerifyOtpRequest requestBody);
 }

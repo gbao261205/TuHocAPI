@@ -42,7 +42,6 @@ public class LoginActivity extends AppCompatActivity {
         tvRegister.setOnClickListener(view -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             startActivity(intent);
-            finish();
         });
 
         btnLogin.setOnClickListener(view -> {
@@ -97,6 +96,7 @@ public class LoginActivity extends AppCompatActivity {
             public void onFailure(Call<LoginResponse> call, Throwable t) {
                 Log.e(TAG, "Lỗi kết nối mạng: " + t.getMessage());
                 tvNotice.setText("Lỗi kết nối mạng");
+                tvNotice.setVisibility(TextView.VISIBLE);
             }
         });
 
